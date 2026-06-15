@@ -22,71 +22,72 @@ let TOP_BUTTONS = [QUARTER, LOCATION, TIME, "🎡 Welcome to Jerryland!"] // wha
 let WEBSITE_IMAGE = "res/pikachu-and-ash.png"
 let WEBSITE_ICON = WEBSITE_IMAGE // by default, same as the website image
 
-/* materials for each week, e.g., "slides", "handout", "resources" */ 
-/* less relevant to CS106A/B, but also supports check-off form, lab recording for CS107!*/
+/* materials for each week, e.g., "Slides", "Handout", "Resources" */
+/* note that "Resources" is a nested dictionary with resource names and links */
+/* prob less relevant to CS106A/B, but also supports "Check-Off Form" and "Recording" !*/
 
-let SECTION_1 = {"title": "Intro to JavaScript",
-			  "date": new Date(2026, 7, 2), /* year, month, date for the Javascript Date class! */ 
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/04-Section-1.pdf",
-			  "resources": {
+let SECTION_1 = {"Title": "Intro to JavaScript",
+			  "Date": new Date(2026, 7, 2), /* year, month, date for the Javascript Date class! */ 
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/04-Section-1.pdf",
+			  "Resources": {
 			  		"✏️ Section Syllabus": "https://web.stanford.edu/class/cs106ax/res/handouts/01-General-Information.pdf",
                     "🐣 Ben + Jerry Easter Egg": "res/jerry-photo.png"
 			  }}
 
-let SECTION_2 = {"title": "JSGraphics, Strings",
-			  "date": new Date(2026, 7, 9),
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/06-Section-2.pdf",
-			  "resources": {
+let SECTION_2 = {"Title": "JSGraphics, Strings",
+			  "Date": new Date(2026, 7, 9),
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/06-Section-2.pdf",
+			  "Resources": {
 			  		"🎨 JSGraphics Documentation": "https://jdkula.github.io/jsgraphics-docs/"
 			  }}
 
-let SECTION_3 = {"title": "Complex JavaScript Data Structures",
-			  "date": new Date(2026, 7, 16),
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/09-Section-3.pdf",
-			  "resources": {
+let SECTION_3 = {"Title": "Complex JavaScript Data Structures",
+			  "Date": new Date(2026, 7, 16),
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/09-Section-3.pdf",
+			  "Resources": {
 			  		
 			  }};
 
-let SECTION_4 = {"title": "More Data Structures, Intro to Python",
-			  "date": new Date(2026, 7, 23),
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/14-Section-4.pdf",
-			  "resources": {
+let SECTION_4 = {"Title": "More Data Structures, Intro to Python",
+			  "Date": new Date(2026, 7, 23),
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/14-Section-4.pdf",
+			  "Resources": {
 			  		
 			  }};
 
-let SECTION_5 = {"title": "Python Arrays",
-			  "date": new Date(2026, 7, 30),
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/16-Section-5.pdf",
-			  "resources": {
+let SECTION_5 = {"Title": "Python Arrays",
+			  "Date": new Date(2026, 7, 30),
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/16-Section-5.pdf",
+			  "Resources": {
 			  		
 			  }};
 
-let SECTION_6 = {"title": "Python Classes",
-			  "date": new Date(2026, 8, 6),
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/18-Section-6.pdf",
-			  "resources": {
+let SECTION_6 = {"Title": "Python Classes",
+			  "Date": new Date(2026, 8, 6),
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/18-Section-6.pdf",
+			  "Resources": {
 			  		
 			  }};
 
-let SECTION_7 = {"title": "HTML, CSS, JavaScript",
-			  "date": new Date(2026, 8, 13),
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/21-Section-7.pdf",
-			  "resources": {
+let SECTION_7 = {"Title": "HTML, CSS, JavaScript",
+			  "Date": new Date(2026, 8, 13),
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/21-Section-7.pdf",
+			  "Resources": {
 			     
 			  }};
 
-let SECTION_8 = {"title": "Client-Side JavaScript",
-			  "date": new Date(2026, 8, 20),
-			  "slides": "",
-			  "handout": "https://web.stanford.edu/class/cs106ax/res/handouts/21-Section-7.pdf",
-			  "resources": {
+let SECTION_8 = {"Title": "Client-Side JavaScript",
+			  "Date": new Date(2026, 8, 20),
+			  "Slides": "",
+			  "Handout": "https://web.stanford.edu/class/cs106ax/res/handouts/21-Section-7.pdf",
+			  "Resources": {
 			     
 			  }};
 
@@ -102,7 +103,7 @@ let WELCOME_MESSAGE = [
 links to handouts, and general resources. If you have any questions, 
 please reach out! So excited to meet you all, and for a
 beautiful quarter & journey of learning in CS106AX.</p>
-<p>Not to mention, this is my favorite course in all of Stanford, so can't wait!♥️</p>
+<p>Not to mention, this is my favorite course in all of Stanford, so can't wait! ♥️</p>
 `];
 
 /* the paragraph students see after the schedule, with section logistics / LaIR times */
@@ -124,3 +125,16 @@ let WEBSITE_FOOTNOTE =
 <a href="https://stanford.edu/~kevjwang/cs106a" target="_blank" rel="noopener noreferrer" 
 style = "text-decoration: none; color: darkblue;"> section website here 💫.</a>
 `
+
+/* optional: archived webpages, if you have some you want to link from prior quarters!
+if JavaScript object / dictionary below is empty, this section won't display '*/
+let ARCHIVED_PAGES_MESSAGE = "In case you're looking for a different section webpage! :)";
+let ARCHIVED_PAGES = {
+    "CS106A (Winter 26)": "https://stanford.edu/~bbyan/cs106a-win2026",
+    "CS106B (Spring 26)": "https://stanford.edu/~bbyan/cs106b",
+    "CS107 (Spring 26)": "https://stanford.edu/~bbyan/cs107",
+    "CS107 (Winter 26)": "https://stanford.edu/~bbyan/cs107-win2026",
+    "CS107 (Spring 25)": "https://stanford.edu/~bbyan/cs107-spr2025",
+    "CS107 (Winter 25)": "https://stanford.edu/~bbyan/cs107-win2025",
+    "CS106S (Spring 25)": "https://cs106s.stanford.edu",
+};

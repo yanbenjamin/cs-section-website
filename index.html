@@ -1,3 +1,4 @@
+<!-- index.html skeleton for section webpage: see <main> ... </main> for the displayed content --> 
 <html lang=en>
 <head>
     <title id = "meta-title"></title>
@@ -21,7 +22,6 @@
     <!-- script files to load in the webpage -->
     <script src = "info.js"></script>
     <script src = "page-renderer.js"></script>
-
 </head>
 
 <body class=bg-neutral-000>
@@ -72,12 +72,16 @@
                 </section>
                 <hr class="sep h-8">
                 
+                <!-- where to place the displayed webpage content -->
                 <main>
-                    <section class=content id = "my-schedule">
-
+                    <section class=content id="main-body">
                         <p style = "margin-top: 0px; margin-bottom: 0px" id = "opening-paragraph"></p>
+                        
                         <h2 id="slides" style = "margin-top: 20px">Schedule</h2>
-
+                        <section class=content id = "my-schedule"></section>
+            
+                        <h2 id="mechanics" style = "margin-top: 20px">Section Mechanics</h2>
+                        <p id = "mechanics-paragraph"></p>
                     </section>
                 </main>
                 
@@ -93,6 +97,4 @@
     </section>
 </body>
 
-
 </html>
-
