@@ -6,7 +6,7 @@
  */
 
 let BUTTON_COLORS = {"Slides": "purple", "Handout": "darkslateblue", "Resource": "green",
-                    "Check-Off Form": "darkred", "Recording": "orange"};
+                    "Check-Off Form": "darkred", "Recording": "orange", "IG Problem": "orange"};
 let DEFAULT_BUTTION_COLOR = "green";
 let ALL_COLORS = ["purple", "darkslateblue", "green", "darkred", "orange"];
  
@@ -57,7 +57,7 @@ function create_dualbox(faded){
     return scheduleDualBox;
 } /* creates two-panel display, one with the section #, and the other with section content */
 
-function create_left_panel(section_number){
+function create_left_panel(section_category){
     let scheduleEntry = document.createElement("div");
     
 	let scheduleSpan = document.createElement("span");
@@ -65,7 +65,8 @@ function create_left_panel(section_number){
 		scheduleSpan.classList.add(class_info);
 	}
 	scheduleSpan.style.cssText = SECTION_PANEL_STYLE;
-	scheduleSpan.innerHTML = "Section  " + section_number;
+	scheduleSpan.innerHTML = section_category; // e.g., Section 2, Review, etc.
+    //"Section  " + section_number;
 
 	scheduleEntry.appendChild(scheduleSpan);
     return scheduleEntry;
@@ -89,7 +90,13 @@ function create_right_panel_with_links(section_info, section_number, faded){
     add_button(sectionLinks, section_info, "Handout", faded);
     if ("Check-Off Form" in section_info) add_button(sectionLinks, section_info, "Check-Off Form", faded);
     if ("Recording" in section_info) add_button(sectionLinks, section_info, "Recording", faded);
-    
+    if ("IG Problem" in section_info) add_button(sectionLinks, section_info, "IG Problem", faded);
+
+    // place the resource links / green buttons on a new line, if it's better for spacing
+    if (Object.entries(section_info["Resources"]).length >= 3){
+        sectionLinks.appendChild(document.createElement("br"));
+    }
+
     for (const [resourceName, resourceLink] of Object.entries(section_info["Resources"])) {
 		add_button(sectionLinks, section_info["Resources"], resourceName, faded);
 	}
@@ -98,13 +105,13 @@ function create_right_panel_with_links(section_info, section_number, faded){
     return scheduleInfo; 
 } /* creates right side of the section schedule, with the links to handouts & resources */
 
-function add_week(section_number, section_info, faded){
+function add_week(section_category, section_info, faded){
 	let schedule = document.getElementById("my-schedule");
     let scheduleDualBox = create_dualbox(faded);
     
-    /* creates a two-panel display with section numbers on left, section materials on right */
-    let scheduleLeftPanel = create_left_panel(section_number);
-	let scheduleInfo = create_right_panel_with_links(section_info, section_number, faded);
+    /* creates a two-panel display with section titles / numbers  on left, section materials on right */
+    let scheduleLeftPanel = create_left_panel(section_category);
+	let scheduleInfo = create_right_panel_with_links(section_info, section_category, faded);
     scheduleDualBox.appendChild(scheduleLeftPanel);
 	scheduleDualBox.appendChild(scheduleInfo);
     
@@ -118,10 +125,16 @@ function stringify_date(date){
 function add_schedule(){
 	let schedule = document.getElementById("my-schedule");
 	let p = document.createElement("p");
-	let week_num = 1;
+	let section_num = 1;
+    let num_active_sections = ACTIVE_SECTIONS.length;
 	for (let week_info of ACTIVE_SECTIONS.concat(FUTURE_SECTIONS)){
-		add_week(week_num, week_info, week_num > ACTIVE_SECTIONS.length);
-		week_num++;
+        let section_title = ("Category" in week_info) ? week_info["Category"] : `Section ${section_num}`
+		add_week(section_title, week_info, section_num > num_active_sections);
+		if (!("Category" in week_info)){ // doesn't count as a numbered section, e.g., Midterm Review
+            section_num++;
+        } else {
+            num_active_sections--; 
+        }
 	}
 }
 
