@@ -7,14 +7,14 @@
 
 let BUTTON_COLORS = {"Slides": "purple", "Handout": "darkslateblue", "Resource": "green",
                     "Check-Off Form": "darkred", "Recording": "orange"};
-let DEFAULT_BUTTION_COLOR = "green";
-let ALL_COLORS = ["purple", "darkslateblue", "green", "darkred", "orange"];
+let DEFAULT_BUTTON_COLOR = "green";
+let ALL_COLORS = ["purple", "darkslateblue", "green", "darkred", "orange", "gray"];
  
 let TITLEBUTTON_STYLES = "background-color: lavender; box-shadow: 3px 3px #a78bfa; font-size: 14px";
 let SECTION_PANEL_STYLE = "background-color: lavender; box-shadow: 3px 3px #a78bfa";
 
 let TITLEBUTTON_CLASSES = ["chip", "~neutral", "!normal", "bg-neutral-100", "mb-2", "mr-2"];
-let SCHEDULE_CLASSES = ["grid", "grid-flow-row-dense", "gap-5", "grid-cols-4", "md:grid-cols-7"];
+let SCHEDULE_CLASSES = ["grid", "grid-flow-row-dense", "gap-10", "grid-cols-4", "md:grid-cols-7"];
 let ENTRY_CLASSES = ["chip", "~neutral", "!low", "bg-neutral-50"];
 let INFO_CLASSES = ["col-span-3", "md:col-span-6"];
 let SPAN_CLASSES = ["chip", "~neutral", "!low", "bg-neutral-50"];
@@ -29,8 +29,11 @@ function create_button(link, buttonName, buttonColor){
 	for (let classType of ["chip", "m-2", "ml-0"]){
 		buttonLink.classList.add(classType);
 	}
-	buttonLink.classList.add(COLOR_TO_BUTTON_CLASS[buttonColor]);
-    
+    if (!COLOR_TO_BUTTON_CLASS.hasOwnProperty(buttonColor)) {
+        buttonColor = DEFAULT_BUTTON_COLOR;
+    } 
+    buttonLink.classList.add(COLOR_TO_BUTTON_CLASS[buttonColor]);
+
 	buttonLink.setAttribute("target", "_blank");
 	buttonLink.setAttribute("rel", "noopener noreferrer");
 	buttonLink.style.cssText = `box-shadow: 3px 3px ${buttonColor}; text-decoration: none; font-size: 14px`;
@@ -39,10 +42,10 @@ function create_button(link, buttonName, buttonColor){
 }
 /* i.e. use case: create_button("https://www.google.com, "Slides", "purple"); */
 
-function add_button(sectionLinks, sectionInfo, buttonType, faded){
-    let link = (buttonType in sectionInfo) ? sectionInfo[buttonType] : "";
-    let buttonColor = (buttonType in BUTTON_COLORS) ? BUTTON_COLORS[buttonType] : DEFAULT_BUTTION_COLOR;
-    let button = create_button(link, buttonType, buttonColor);
+function add_button(sectionLinks, buttonName, buttonColor, buttonLink, faded){
+    //let link = (buttonType in sectionInfo) ? sectionInfo[buttonType] : "";
+    //let buttonColor = (buttonType in BUTTON_COLORS) ? BUTTON_COLORS[buttonType] : DEFAULT_BUTTION_COLOR;
+    let button = create_button(buttonLink, buttonName, buttonColor);
 	if (faded) button.removeAttribute("href");
 	sectionLinks.appendChild(button);
     return button;
@@ -65,7 +68,7 @@ function create_left_panel(section_number){
 		scheduleSpan.classList.add(class_info);
 	}
 	scheduleSpan.style.cssText = SECTION_PANEL_STYLE;
-	scheduleSpan.innerHTML = "Section  " + section_number;
+	scheduleSpan.innerHTML = "Workshop #" + section_number;
 
 	scheduleEntry.appendChild(scheduleSpan);
     return scheduleEntry;
@@ -85,14 +88,29 @@ function create_right_panel_with_links(section_info, section_number, faded){
     
     /* below the section title, add the buttons with links to slides, resources, etc. */
     let sectionLinks = document.createElement("p");
-    add_button(sectionLinks, section_info, "Slides", faded);
-    add_button(sectionLinks, section_info, "Handout", faded);
-    if ("Check-Off Form" in section_info) add_button(sectionLinks, section_info, "Check-Off Form", faded);
-    if ("Recording" in section_info) add_button(sectionLinks, section_info, "Recording", faded);
+
+    let resources = section_info["Resources"];
+    for (let i = 0; i < resources.length; i++) {
+        let entry = resources[i];
+        if (entry.name === "") {
+            sectionLinks.appendChild(document.createElement("br"));
+            continue;
+        }
+        add_button(sectionLinks, entry.name, entry.color, entry.link, faded);
+    }
+
+    // maybe use an array data type instead for this one (title, link, color);
+
+    //for (const [color, link] 
+
+    //add_button(sectionLinks, section_info, "Slides", faded);
+    //add_button(sectionLinks, section_info, "Handout", faded);
+    //if ("Check-Off Form" in section_info) add_button(sectionLinks, section_info, "Check-Off Form", faded);
+    //if ("Recording" in section_info) add_button(sectionLinks, section_info, "Recording", faded);
     
-    for (const [resourceName, resourceLink] of Object.entries(section_info["Resources"])) {
-		add_button(sectionLinks, section_info["Resources"], resourceName, faded);
-	}
+    //for (const [resourceName, resourceLink] of Object.entries(section_info["Resources"])) {
+	//	add_button(sectionLinks, section_info["Resources"], resourceName, faded);
+	//}
     scheduleInfo.appendChild(sectionLinks);
     
     return scheduleInfo; 
@@ -148,7 +166,7 @@ function create_title_button(top_message){
 function add_title(){
 	document.getElementById("meta-title").innerHTML = BROWSER_TITLE;
 	document.getElementById("course-title").innerHTML = WEBPAGE_TITLE;
-	document.getElementById("sl-name").innerHTML = SL_NAME + " " + " (" +  SL_SUNET + "@stanford.edu)";
+	document.getElementById("sl-name").innerHTML = SL_NAME; // + " " + " (" +  SL_SUNET + "@stanford.edu)";
 
 	let title_cards = document.getElementById("title-cards");
 	for (let top_button_message of TOP_BUTTONS){
@@ -199,7 +217,5 @@ document.addEventListener("DOMContentLoaded", function() {
 	add_title();
 	add_images();
 	add_schedule();
-	add_section_info();
-    add_archived_pages();
 	add_footer();
 });
