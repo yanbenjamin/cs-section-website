@@ -6,24 +6,21 @@
  */ 
 
 /* information on the SL and what course they're teaching for! */
-let WEBPAGE_TITLE = "Ben's CS Section Leading Materials"; // what shows up on webpage
-let BROWSER_TITLE = "Ben's Section Leading Materials"; // what shows up on browser tab
-let SL_NAME = "CS198 Small Group #1 (Ben, Eugene, Nifemi)"
+let WEBPAGE_TITLE = "CS109 Section 💗"; // what shows up on webpage
+let BROWSER_TITLE = "Ben's CS109 Section 💗"; // what shows up on browser tab
+let SL_NAME = 'Ben Yan';
 let SL_SUNET = "bbyan"
 
 /* logistical information on the section: when and where? */
-let CLASS = `🧑‍🏫 CS198: Teaching Computer Science`
-let QUARTER = '🍁 Autumn 2026'
-let MESSAGE = `👋 Welcome to the #1 SG!`
-//let SGL = `👤 Eugene, Nifemi, and Ben!`
-//let LOCATION = "🏛️ CoDa B45"
-//let TIME = "⏱️ Monday, 4:30 - 5:20 PM"
-let TOP_BUTTONS = [CLASS, QUARTER, MESSAGE]; // "🎡 Welcome to Jerryland!"] // what to display beneath the title 
+let QUARTER = '🧣 Winter 2027'
+let PLACE = '🌲 Stanford University'
+let MESSAGE = `🍑 Try Out "The Chris Piech" at On-Call Cafe!`
+let TOP_BUTTONS = [QUARTER, PLACE, MESSAGE]; // "🎡 Welcome to Jerryland!"] // what to display beneath the title 
 
 /* for the aesthetic images to greet the student: one on webpage, the other as the tab icon.
    current choices are "snorlax.jpg", "pikachu-and-ash.png", "your-name.png", feel free to add more! */
-let WEBSITE_IMAGE = "res/gojo-geto-shoko.png"
-let WEBSITE_ICON = WEBSITE_IMAGE // by default, same as the website image
+let WEBSITE_IMAGE = "res/serena-joy.jpg"
+let WEBSITE_ICON = WEBSITE_IMAGE; // by default, same as the website image
 
 /* materials for each week, e.g., "Slides", "Handout", "Resources" */
 /* note that "Resources" is a nested dictionary with resource names and links */
@@ -31,68 +28,104 @@ let WEBSITE_ICON = WEBSITE_IMAGE // by default, same as the website image
 
 //let ALL_COLORS = ["purple", "darkslateblue", "green", "darkred", "orange", "gray"];
 
-let SECTION_1 = {"Title": "Welcome to CS198! Intro to Teaching CS and LaIR",
-			  "Date": new Date(2026, 9, 23), 
-              "Resources": [
-                   {name: "CS106A Slides", color: "darkslateblue", link: "https://tinyurl.com/cs106a-ben-slides-remastered"},
-                   {name: "CS106A Slides (Spring/Summer)", color: "green", link: "https://tinyurl.com/cs106a-ben-spring-summer"},
-                   {name: "CS106B Slides", color: "orange", link: "https://tinyurl.com/cs106b-ben-slides-remastered"},
-                   {name: "CS106AX Slides", color: "purple", link: "https://tinyurl.com/ben-cs106ax-slides-dev"},
-                   {name: "CS107 Materials Menagerie (just for kicks 😜)", color: "darkred", link: "https://tinyurl.com/cs107-spr26-lab-slides"},
+let SECTION_1 = {"Title": "🤗 Welcome to Section, Intros, Core Probability!",
+             "Song": "404 New Era",
+			    "Date": new Date(2027, 1, 11), 
+                "Resources": [
+                   {name: "Slides", color: "#bcb3ff", shadow: "#7a68ff", link: ""},
+                   {name: "Notes", color: "skyblue", shadow: "dodgerblue", link: ""},  
+                   {name: "Handout", color: "#ffaaea", shadow: "hotpink", link: ""},
+                   {name: "Handout (Ben's Version)", color: "plum", shadow: "orchid", link: ""},
                    {name: ""},
-                   {name: "My Section Website", color: "gray", link: "https://stanford.edu/~bbyan/cs106a"},
-                   {name: "Section Website (Source Code Template)", color: "gray", link: "https://github.com/yanbenjamin/cs-section-website"}
-              ]                    
+                   //{name: "Solutions", color: "darkslateblue", link: ""}
+                   {name: "Section Syllabus", color: "#f1b8ff", shadow: "#fc52ff", link: ""},
+                   {name: "Solutions", color: "#acffaa", shadow: "#1af421", link: ""},
+                   {name: "Solutions (Ben's Version)", color: "#a3ffe8", shadow: "#1ddeae", link: ""},
+                ]                    
 }
 
-let SECTION_2 = {"Title": "Grading and IGs Workshop, Prepping for First Section",
-			  "Date": new Date(2026, 9, 30),
-			  "Resources": [
-                    {name: "Section Syllabus", color: "green", link: "https://drive.google.com/drive/folders/1y081wlXU0nimfXUlfxkjZkgsduN3ze-b?usp=drive_link"},
-                    {name: "Welcome Email!", color: "darkslateblue", link: "https://docs.google.com/document/d/1HOMnMnRiDMrSUrUccfBz5QMmFQRPLS2wcDkO0HwtEkA/edit?usp=sharing"},
-                    {name: "IG Signup Email", color: "orange", link: "https://docs.google.com/document/d/1e5nV8_lQBEeErgFATJGXYqryY6l23HegF7VWnI3PvQo/edit?usp=drive_link"},
-                    //{name: "Custom IG Problems", color: "orange", link: ""},
-                    {name: "Icebreaker Ideas!", color: "purple", link: "https://docs.google.com/document/d/1GruftI0vk3QLpKHdno9mY807zrhs54t2Ccb-Pdx5BKM/edit?usp=drive_link"},
-                    //{name: "CS106A IG Challenge Problems 😈", color: "gray", link: "https://drive.google.com/drive/folders/1woIsIjYIATKnQmvb03Xtj-xgjbDi-gKw?usp=sharing"}
-			  ]}
+let SECTION_2 = {"Title": "🎲 Random Variables!",
+			      "Date": new Date(2027, 1, 18), 
+               "Resources": []                    
+}
 
-let SECTION_3 = {"Title": "Leading a Section for Everyone (LaSFE)",
-			  "Date": new Date(2026, 10, 7),
-			  "Resources": [
-			  		{name: "Inclusive Practices for SLs by Ryan Guan", color: "darkslateblue", link: "https://docs.google.com/document/d/1GFdobij50ax6J1zmEbvPoBYXKCyNTrBLyz6V65d7pjs/edit?usp=sharing"},
-			  ]};
+let SECTION_3 = {"Title": "⚗️ Poisson and Exponential Random Variables!",
+			    "Date": new Date(2027, 1, 25), 
+             "Resources": []                      
+}
 
-let SECTION_4 = {"Title": "Super Special Secret Workshop / Miscellaneous Pedagogy",
-			  "Date": new Date(2026, 10, 14),
-			  "Resources": [
-			  		 {name: "Ben's YouTube Channel", color: "darkslateblue", link: "https://www.youtube.com/@BenjaminBYan"},
-                     {name: "Textbook Excerpts (Part I - JavaScript)", link: "https://web.stanford.edu/class/cs106ax/res/ben-notes/"},
+let SECTION_4 = {"Title": "🫂 Gaussians, Inference, Joint Probabilities!",
+			    "Date": new Date(2027, 2, 1), 
+             "Resources": []                          
+}
 
-                     {name: "Excerpts (Part II - Python) TBA", link: ""},
-                     {name: "😈 My IG Problems", color: "purple", link: "https://drive.google.com/drive/folders/1woIsIjYIATKnQmvb03Xtj-xgjbDi-gKw?usp=drive_link"},
-                     {name: "🎼 Spotify Playlist", color: "orange", link: "https://open.spotify.com/playlist/3AEPxU8nsskjwE2500AQbf?si=c8bf94dd0f654d60"}
-                     
-			  ]};
+let SECTION_5 = {"Title": "👯 I.I.D Random Variables, Sampling!",
+			    "Date": new Date(2027, 2, 8), 
+             "Resources": []                         
+}
 
+let SECTION_6 = {"Title": "⏳ Algorithmic Analysis, Information Theory!",
+			    "Date": new Date(2027, 2, 15), 
+             "Resources": []                           
+}
+
+let SECTION_7 = {"Title": "🤖 Machine Learning, MLE, Logistic Regression!",
+			    "Date": new Date(2027, 2, 22), 
+             "Resources": []                          
+}
+
+let SECTION_8 = {"Title": "🦾 Classifiers, Reinforcement Learning!",
+			    "Date": new Date(2027, 2, 29), 
+             "Resources": []                          
+}
+
+
+let SECTION_9 = {"Title": "🥹 Final Review, Parting Thoughts, and Thank You!!",
+             "Song": "You Seem Pretty Sad For Someone So In Love with CS109",
+			    "Date": new Date(2027, 3, 1), 
+            "Resources": []                           
+}
 
 /* change this to show which sections are fully visible, and which ones are faded / semi-translucent */
-let ACTIVE_SECTIONS = [SECTION_1, SECTION_2, SECTION_3, SECTION_4];
-let FUTURE_SECTIONS = []; //[SECTION_3, SECTION_4]; //SECTION_3, SECTION_4];
+let ACTIVE_SECTIONS = [SECTION_1];
+let FUTURE_SECTIONS = [SECTION_2, SECTION_3, SECTION_4, SECTION_5, SECTION_6, SECTION_7, SECTION_8, SECTION_9]; 
 
 let WELCOME_MESSAGE = `
-Hello! I'm Ben Yan, and I'm so excited to be teaching this CS198 small group with Eugene and Nifemi! I'm figuring out a way to share my miniworld of section leading materials in an organized, efficient, and visually splendiferous way—so for now, I've enlisted my retro website template to create a little homepage for our small group :).
-<br>
-<br>
-<em>It's not much, but it's honest work</em>, as they say. In life, you naturally have good and bad days, and likewise, I have good and bad teaching literatures, and some so bad they can keep me up at night :(. As such, I won't vouch for the quality of all these works and antiques, but I trust your thrifting senses to find anything that may prove useful to you!
-<br>
-<br>
-Anyway, on this webpage, I've constellated links to <b>old and remastered section slides</b> (CS106A, 106B, 106AX ♥️), <b>section syllabi and welcome emails</b>, <b>custom handouts</b>, <b>practice problems</b>, et cetera. In terms of more exotic species and wild birds in this pedagogical zoo, I've also included <b>silly videos</b> and <b>life updates</b> that I've shared with students, instructions on deploying your very own <b>section website</b> via the myth machines, and <b>textbook excerpts</b> from a new course reader I wrote this September! All materials are organized by the Mon / Wed workshop week that I felt they were most pertinent to. Anything more CS198 confidential will be shared directly on Slack!
-<br>
-<br>
-If there's any issues here, or there's any anything that you'd like to see added, I'd love to hear it! :) Please drop me a note on Slack or at <a href="mailto:judebenlingyan@stanford.edu">judebenlingyan@stanford.edu</a> 🏴󠁧󠁢󠁥󠁮󠁧󠁿.
+<p>CS109, not a typo. I've gracefully retired from <a target="_blank" rel="noopener noreferrer" href="https://stanford.edu/~bbyan/cs107" >CS107</a> to begin a new adventure <3.</p>
+<p style = 'margin-top: 10px'>Hello and welcome! This is my homepage for my CS109 section materials, including my hand-crafted slides, notes, handouts, solutions, and links to as many resources as I could find glittering the World Wide Web. If you have any questions, please reach out. I'm so excited to meet you all, and to TA for this lovely course for the very first time yay!</p>
+
+<!--<p style = 'margin-top: 10px'>My section / tutorial times are listed below, though you're only required to attend one!</p>
+<ul style = 'margin-top: 10px'>
+    <li>TBA 🚧</li>
+</ul>-->
 `;
+
+/* the paragraph students see after the schedule, with section logistics / LaIR times */
+let SECTION_MECHANICS = [
+`
+<p>Section is evaluated on attendance, participation, and making a sincere effort
+(as opposed to getting everything right), and is worth TBA percent of your course grade!</p>
+<br>
+<p>For getting help in CS109, please see the course website on the office hours mosaic
+each week and the EdStem forum. <b>My office hours are generally TBA,</b> and
+would love to see you there! I'm also generally happy to stay 
+after section if I can help with anything, e.g., all things CS109, CS at Stanford generally, campus life, etc.</p>
+`];
 
 let WEBSITE_FOOTNOTE = 
 `
-© Ben Yan 2026. No AI or LLMs were used in the making of this nostalgic piece of <a href="https://www.youtube.com/watch?v=jMHHaojtfis" target="_blank" rel="noopener noreferrer">junk</a>.
+<b>© Ben Yan 2026</b>. No LLMs were used in the creation of this website or its inhabitants</a>.
 `
+
+/* optional: archived webpages, if you have some you want to link from prior quarters!
+if JavaScript object / dictionary below is empty, this section won't display '*/
+/*let ARCHIVED_PAGES_MESSAGE = "In case you're looking for a different section webpage! :)";
+let ARCHIVED_PAGES = {
+    "CS106A (Winter 26)": "https://stanford.edu/~bbyan/cs106a-win2026",
+    "CS106B (Spring 26)": "https://stanford.edu/~bbyan/cs106b",
+    "CS107 (Spring 26)": "https://stanford.edu/~bbyan/cs107",
+    "CS107 (Winter 26)": "https://stanford.edu/~bbyan/cs107-win2026",
+    "CS107 (Spring 25)": "https://stanford.edu/~bbyan/cs107-spr2025",
+    "CS107 (Winter 25)": "https://stanford.edu/~bbyan/cs107-win2025",
+    "CS106S (Spring 25)": "https://cs106s.stanford.edu",
+};*/

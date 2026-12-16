@@ -24,7 +24,8 @@
     <script src = "page-renderer.js"></script>
 </head>
 
-<body class=bg-neutral-000>
+<!-- background-color: #ffe4f8 -->
+<body class=bg-neutral-000 style = "background-color: #fee6f8">
     <section class="max-w-6xl mx-auto p-4 relative min-h-screen">
         <div class="md:flex md:justify-center md:mt-12 relative">
             <aside class="md:sticky md:top-0 self-start md:pt-8">
@@ -37,18 +38,36 @@
                         <div class=md:text-right>
                             <ul class="-ml-2 md:ml-0 flex md:block">
                                 <li>
-                                    <div class="portal font-semibold ~positive text-urge-300">
+                                    <div class="portal font-semibold">
                                         <a href=#opening-paragraph>
-                                        <span>About</span>
+                                        <span style = "color: hotpink">About This Website!</span>
                                         </a>
                                     </div>
                                     <br>
                                 </li`>
 
                                 <li>
-                                    <div class="portal font-semibold ~urge text-urge-300">
-                                        <a href=#schedule>
-                                        <span>Materials</span>
+                                    <div class="portal font-semibold">
+                                        <a href=#slides>
+                                        <span style = "color: hotpink">Our Schedule!</span>
+                                        </a>
+                                    </div>
+                                    <br>
+                                </li>
+
+                                <li>
+                                    <div class="portal font-semibold">
+                                        <a href=#mechanics>
+                                        <span style = "color: hotpink">Logistics and Info!</span>
+                                        </a>
+                                    </div>
+                                    <br>
+                                </li>
+
+                                <li>
+                                    <div class="portal font-semibold">
+                                        <a href="">
+                                        <span style = "color: hotpink">🎸 Spotify Playlist</span>
                                         </a>
                                     </div>
                                     <br>
@@ -77,8 +96,71 @@
                     <section class=content id="main-body">
                         <p style = "margin-top: 0px; margin-bottom: 0px" id = "opening-paragraph"></p>
                         
-                        <h3 id="slides" style = "margin-top: 20px">My Section Leading Materials</h3>
+                        <h2 id="slides" style = "margin-top: 20px">Schedule</h2>
                         <section class=content id = "my-schedule"></section>
+
+                        <h2 id="mechanics" style = "margin-top: 20px">Section Mechanics</h2>
+                        <p id = "mechanics-paragraph"></p>
+
+                        <h2 id="instructors">Evidence of Life</h2>
+                        <p>If life is so improbable in the universe, why is there so much of it?</p>
+                        <div class="grid grid-cols-3 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <img src="res/recap-teaching.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Teaching & Mentoring</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+                            <div class="text-center">
+                                <img src="res/recap-section-leading.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Section Leading, Friends</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+
+                            <div class="text-center">
+                                <img src="res/recap-boba.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Boba and Sweet Treats</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+                            <div class="text-center">
+                                <img src="res/recap-books.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Manga and Anime</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+                            <div class="text-center">
+                                <img src="res/recap-olivia-rodrigo.png" alt="Jerry image" id = "jerry" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Olivia Rodrigo & Music</p>
+                                <p style = "color: hotpink; margin-top: 0px">Faculty Sponsor</p>
+                            </div>
+
+                            <div class="text-center">
+                                <img src="res/recap-matcha.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Matcha Making</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+                             <div class="text-center">
+                                <img src="res/recap-class24.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">My Graduating Class 💗</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+                            <div class="text-center">
+                                <img src="res/recap-fashion.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Alternative Fashion...</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+                             <div class="text-center">
+                                <img src="res/recap-oxford.png" alt="Ben image" id = "ben" class="rounded-lg h-40 w-40 mx-auto">
+                                <p class="font-semibold">Study Abroad!</p>
+                                <p style = "color: hotpink; margin-top: 0px">Instructor</p>
+                            </div>
+
+                        </div>
             
                     </section>
                 </main>

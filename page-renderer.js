@@ -10,11 +10,14 @@ let BUTTON_COLORS = {"Slides": "purple", "Handout": "darkslateblue", "Resource":
 let DEFAULT_BUTTON_COLOR = "green";
 let ALL_COLORS = ["purple", "darkslateblue", "green", "darkred", "orange", "gray"];
  
-let TITLEBUTTON_STYLES = "background-color: lavender; box-shadow: 3px 3px #a78bfa; font-size: 14px";
-let SECTION_PANEL_STYLE = "background-color: lavender; box-shadow: 3px 3px #a78bfa";
+//let TITLEBUTTON_STYLES = "background-color: lavender; box-shadow: 3px 3px #a78bfa; font-size: 14px";
+//let SECTION_PANEL_STYLE = "background-color: lavender; box-shadow: 3px 3px #a78bfa";
+
+let TITLEBUTTON_STYLES = "background-color: #ffc6f1; box-shadow: 3px 3px hotpink; font-size: 14px";
+let SECTION_PANEL_STYLE = "background-color: #ffc6f1; box-shadow: 3px 3px hotpink";
 
 let TITLEBUTTON_CLASSES = ["chip", "~neutral", "!normal", "bg-neutral-100", "mb-2", "mr-2"];
-let SCHEDULE_CLASSES = ["grid", "grid-flow-row-dense", "gap-10", "grid-cols-4", "md:grid-cols-7"];
+let SCHEDULE_CLASSES = ["grid", "grid-flow-row-dense", "gap-3", "grid-cols-4", "md:grid-cols-7"];
 let ENTRY_CLASSES = ["chip", "~neutral", "!low", "bg-neutral-50"];
 let INFO_CLASSES = ["col-span-3", "md:col-span-6"];
 let SPAN_CLASSES = ["chip", "~neutral", "!low", "bg-neutral-50"];
@@ -22,30 +25,34 @@ let SPAN_CLASSES = ["chip", "~neutral", "!low", "bg-neutral-50"];
 let COLOR_TO_BUTTON_CLASS = {"purple": "~urge", "green": "~positive", "darkslateblue": "~info",
                             "orange": "~warning", "gray": "~neutral", "darkred": "~critical"}
 
-function create_button(link, buttonName, buttonColor){
+function create_button(link, buttonName, buttonColor, shadowColor){
     // buttonType out of slides (purple), handout (blue), resources (green)
 	let buttonLink = document.createElement("a");
 	buttonLink.setAttribute("href", link);
 	for (let classType of ["chip", "m-2", "ml-0"]){
 		buttonLink.classList.add(classType);
 	}
-    if (!COLOR_TO_BUTTON_CLASS.hasOwnProperty(buttonColor)) {
-        buttonColor = DEFAULT_BUTTON_COLOR;
-    } 
-    buttonLink.classList.add(COLOR_TO_BUTTON_CLASS[buttonColor]);
+    if (shadowColor !== null) {
+        buttonLink.style.cssText = `background-color: ${buttonColor}; box-shadow: 3px 3px ${shadowColor}; text-decoration: none; font-size: 14px`;
+    } else {
+        if (!COLOR_TO_BUTTON_CLASS.hasOwnProperty(buttonColor)) {
+            buttonColor = DEFAULT_BUTTON_COLOR;
+        } 
+        buttonLink.classList.add(COLOR_TO_BUTTON_CLASS[buttonColor]);
+        buttonLink.style.cssText = `box-shadow: 3px 3px ${buttonColor}; text-decoration: none; font-size: 14px`;
+    }
 
 	buttonLink.setAttribute("target", "_blank");
 	buttonLink.setAttribute("rel", "noopener noreferrer");
-	buttonLink.style.cssText = `box-shadow: 3px 3px ${buttonColor}; text-decoration: none; font-size: 14px`;
 	buttonLink.innerHTML = buttonName;
 	return buttonLink;
 }
 /* i.e. use case: create_button("https://www.google.com, "Slides", "purple"); */
 
-function add_button(sectionLinks, buttonName, buttonColor, buttonLink, faded){
+function add_button(sectionLinks, buttonName, buttonColor, buttonLink, faded, shadowColor){
     //let link = (buttonType in sectionInfo) ? sectionInfo[buttonType] : "";
     //let buttonColor = (buttonType in BUTTON_COLORS) ? BUTTON_COLORS[buttonType] : DEFAULT_BUTTION_COLOR;
-    let button = create_button(buttonLink, buttonName, buttonColor);
+    let button = create_button(buttonLink, buttonName, buttonColor, shadowColor);
 	if (faded) button.removeAttribute("href");
 	sectionLinks.appendChild(button);
     return button;
@@ -68,7 +75,7 @@ function create_left_panel(section_number){
 		scheduleSpan.classList.add(class_info);
 	}
 	scheduleSpan.style.cssText = SECTION_PANEL_STYLE;
-	scheduleSpan.innerHTML = "Workshop #" + section_number;
+	scheduleSpan.innerHTML = "Section " + section_number;
 
 	scheduleEntry.appendChild(scheduleSpan);
     return scheduleEntry;
@@ -83,8 +90,19 @@ function create_right_panel_with_links(section_info, section_number, faded){
     /* add the section title, plus the section's date / time to the right panel */
     let sectionTitle = document.createElement("p");
 	sectionTitle.innerHTML = "<strong>" + section_info["Title"] + "</strong>";
-    sectionTitle.innerHTML += " — " + stringify_date(section_info["Date"]); // " — " + section_info["date"];
+    let today = section_info["Date"];
+    let dateEndOfWeek = new Date(today);
+    dateEndOfWeek.setDate(today.getDate() + 4);
+    console.log(stringify_date(dateEndOfWeek));
+
+    sectionTitle.innerHTML += " — " + stringify_date(today) + " to " + stringify_date(dateEndOfWeek); // " — " + section_info["date"];
 	scheduleInfo.appendChild(sectionTitle);
+
+    if (section_info["Song"] !== undefined) {
+        let sectionSong = document.createElement("p");
+        sectionSong.innerHTML = "(<em>" + section_info["Song"] + "</em>)";
+        scheduleInfo.appendChild(sectionSong);
+    }
     
     /* below the section title, add the buttons with links to slides, resources, etc. */
     let sectionLinks = document.createElement("p");
@@ -96,7 +114,7 @@ function create_right_panel_with_links(section_info, section_number, faded){
             sectionLinks.appendChild(document.createElement("br"));
             continue;
         }
-        add_button(sectionLinks, entry.name, entry.color, entry.link, faded);
+        add_button(sectionLinks, entry.name, entry.color, entry.link, faded, ("shadow" in entry) ? entry.shadow : null);
     }
 
     // maybe use an array data type instead for this one (title, link, color);
@@ -129,8 +147,27 @@ function add_week(section_number, section_info, faded){
     schedule.appendChild(scheduleDualBox);
 }
 
+function monthName(month) { // from CS106AX!!
+    switch (month) {
+        case 1: return "January";
+        case 2: return "February";
+        case 3: return "March";
+        case 4: return "April";
+        case 5: return "May";
+        case 6: return "June";
+        case 7: return "July";
+        case 8: return "August";
+    case 9: return "September";
+    case 10: return "October";
+    case 11: return "November";
+    case 12: return "December";
+    default: return undefined;
+    }
+}
+
 function stringify_date(date){
-    return `${date.getMonth()}/${date.getDate()}`;
+    let month = monthName(date.getMonth()).substring(0, 3);
+    return `${month} ${date.getDate()}`;
 }
 
 function add_schedule(){
@@ -166,7 +203,7 @@ function create_title_button(top_message){
 function add_title(){
 	document.getElementById("meta-title").innerHTML = BROWSER_TITLE;
 	document.getElementById("course-title").innerHTML = WEBPAGE_TITLE;
-	document.getElementById("sl-name").innerHTML = SL_NAME; // + " " + " (" +  SL_SUNET + "@stanford.edu)";
+	document.getElementById("sl-name").innerHTML = SL_NAME + " " + " (" +  SL_SUNET + "@stanford.edu)";
 
 	let title_cards = document.getElementById("title-cards");
 	for (let top_button_message of TOP_BUTTONS){
@@ -202,7 +239,7 @@ function add_archived_pages(){
 	let archivedLinks = document.createElement("p");
     let color_idx = 0;
     for (const [pageName, pageLink] of Object.entries(ARCHIVED_PAGES)) {
-        let button = create_button(pageLink, pageName, ALL_COLORS[color_idx % ALL_COLORS.length]);
+        let button = create_button(pageLink, pageName, ALL_COLORS[color_idx % ALL_COLORS.length], null);
         archivedLinks.appendChild(button);
         color_idx++;
 	}
@@ -217,5 +254,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	add_title();
 	add_images();
 	add_schedule();
+    add_section_info();
+    //add_archived_pages();
 	add_footer();
 });
