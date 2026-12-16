@@ -29,7 +29,7 @@ let WEBSITE_ICON = WEBSITE_IMAGE; // by default, same as the website image
 //let ALL_COLORS = ["purple", "darkslateblue", "green", "darkred", "orange", "gray"];
 
 let SECTION_1 = {"Title": "🤗 Welcome to Section, Intros, Core Probability!",
-             "Song": "404 New Era",
+             "Song": "404 New Era by KiiiKiii",
 			    "Date": new Date(2027, 1, 11), 
                 "Resources": [
                    {name: "Slides", color: "#bcb3ff", shadow: "#7a68ff", link: ""},
@@ -44,44 +44,51 @@ let SECTION_1 = {"Title": "🤗 Welcome to Section, Intros, Core Probability!",
                 ]                    
 }
 
-let SECTION_2 = {"Title": "🎲 Random Variables!",
+let SECTION_2 = {"Title": "🎲 Random Variables, Uncertainty!",
 			      "Date": new Date(2027, 1, 18), 
+                  "Song": "Expectations by Olivia Rodrigo, featuring Chappell Roan",
                "Resources": []                    
 }
 
-let SECTION_3 = {"Title": "⚗️ Poisson and Exponential Random Variables!",
+let SECTION_3 = {"Title": "⚗️ Poisson Antidotes and Exponential Variables!",
 			    "Date": new Date(2027, 1, 25), 
+                 "Song": "The Cure by Olivia Rodrigo",
              "Resources": []                      
 }
 
 let SECTION_4 = {"Title": "🫂 Gaussians, Inference, Joint Probabilities!",
 			    "Date": new Date(2027, 2, 1), 
+                 "Song": "We Are Never Ever Getting Back Together by Taylor Swift",
              "Resources": []                          
 }
 
-let SECTION_5 = {"Title": "👯 I.I.D Random Variables, Sampling!",
+let SECTION_5 = {"Title": "👯 Independent & Identically Distributed Variables!",
+                "Song": "The Real Slim Shady by Eminem",
 			    "Date": new Date(2027, 2, 8), 
              "Resources": []                         
 }
 
-let SECTION_6 = {"Title": "⏳ Algorithmic Analysis, Information Theory!",
+let SECTION_6 = {"Title": "⏳ Algorithmic Analysis, Central Limit Theorem!",
+                "Song": "Closer by The Chainsmokers",
 			    "Date": new Date(2027, 2, 15), 
              "Resources": []                           
 }
 
 let SECTION_7 = {"Title": "🤖 Machine Learning, MLE, Logistic Regression!",
+                "Song": "1 step forward, 3 steps back by Olivia Rodrigo",
 			    "Date": new Date(2027, 2, 22), 
              "Resources": []                          
 }
 
-let SECTION_8 = {"Title": "🦾 Classifiers, Reinforcement Learning!",
+let SECTION_8 = {"Title": "🦾 Classifiers, Modeling, Reinforcement Learning!",
+                "Song": "Yes or Yes by TWICE",
 			    "Date": new Date(2027, 2, 29), 
              "Resources": []                          
 }
 
 
 let SECTION_9 = {"Title": "🥹 Final Review, Parting Thoughts, and Thank You!!",
-             "Song": "You Seem Pretty Sad For Someone So In Love with CS109",
+             "Song": "You Seem Pretty Sad For Someone So In Love with CS109 by \"Ben Yan\"",
 			    "Date": new Date(2027, 3, 1), 
             "Resources": []                           
 }
